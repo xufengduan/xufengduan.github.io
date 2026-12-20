@@ -644,6 +644,35 @@
       width: 1%;
     }
 
+    .publication-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2em 1.4em;
+      color: #666;
+      font-size: 0.9em;
+      margin-bottom: 16px;
+    }
+
+    .publication-meta > span {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.8em;
+    }
+
+    @media (max-width: 440px) {
+      .publication-meta {
+        font-size: 13px;
+      }
+
+      .publication-meta i {
+        flex-basis: 100%;
+      }
+
+      .publication-meta i span {
+        display: none;
+      }
+    }
+
     #publication-list {
       line-height: 1.75;
     }
@@ -1165,12 +1194,18 @@
     <section class="w3-container w3-light-grey w3-padding-32 w3-padding-large" id="publications">
       <div class="w3-content" style="max-width:800px">
         <h4><b>Publications</b></h4>
-        <p style="color: #666; font-size: 0.9em; margin-bottom: 16px;">
-          Total: <span id="publication-count">Loading...</span> publications •
-          <span style="font-style: italic;">Auto-generated from bibliography</span>
+        <p class="publication-meta" id="publication-key">
+          <span>
+            <span>Total: <span id="publication-count">Loading...</span> publications</span>
+            <i><span aria-hidden="true">• </span>Auto-generated from bibliography</i>
+          </span>
+          <span>
+            <span>* Equal contribution</span>
+            <span>† Corresponding author</span>
+          </span>
         </p>
         <!-- Publications will be dynamically loaded here -->
-        <div id="publication-list" tabindex="0" aria-label="Publications" aria-live="polite" aria-busy="true">
+        <div id="publication-list" tabindex="0" aria-label="Publications" aria-describedby="publication-key" aria-live="polite" aria-busy="true">
           <p style="color: #888;">Loading publications...</p>
         </div>
       </div>

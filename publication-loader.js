@@ -153,22 +153,20 @@ function decodeBibTeXText(str) {
   return out;
 }
 
-/**
- * Format author string with highlighting
- */
-function formatAuthors(authorStr, highlightName) {
-  if (!authorStr) return '';
+// Role fields use the same BibTeX names as author, so reordering preserves attribution.
+function splitAuthors(value) {
+  return value ? value.trim().split(/\s+and\s+/i) : [];
+}
 
-  // Split by " and " 
-  const authors = authorStr.split(/\s+and\s+/i);
+function formatAuthors(entry, highlightName) {
+  const equal = splitAuthors(entry.equal);
+  const corresponding = splitAuthors(entry.corresponding);
 
-  return authors.map(author => {
-    author = decodeBibTeXText(author.trim());
-    // Check if should highlight
-    if (author.toLowerCase().includes(highlightName.toLowerCase())) {
-      return `<b>${author}</b>`;
-    }
-    return author;
+  return splitAuthors(entry.author).map(author => {
+    const name = decodeBibTeXText(author);
+    const highlighted = name.toLowerCase().includes(highlightName.toLowerCase());
+    const marks = (equal.includes(author) ? '*' : '') + (corresponding.includes(author) ? '†' : '');
+    return (highlighted ? `<b>${name}</b>` : name) + (marks ? `<sup>${marks}</sup>` : '');
   }).join(', ');
 }
 
@@ -217,7 +215,7 @@ function formatPublication(entry) {
 
   // Authors
   if (entry.author) {
-    html += formatAuthors(entry.author, CONFIG.authorHighlight);
+    html += formatAuthors(entry, CONFIG.authorHighlight);
     html += ' ';
   }
 
@@ -260,7 +258,7 @@ function formatPublication(entry) {
     html += `${entry.address}. `;
   }
 
-  // Note (e.g., "in press", "*equal contribution")
+  // Publication notes, such as "in press"
   if (entry.note) {
     html += `(${entry.note}) `;
   }
