@@ -307,13 +307,10 @@ async function loadPublications() {
     // Parse BibTeX
     let publications = parseBibTeX(bibContent);
 
-    // Sort by year (newest first)
+    // List in-press work without an assigned year before dated publications.
     if (CONFIG.sortByYear) {
-      publications.sort((a, b) => {
-        const yearA = parseInt(a.year) || 0;
-        const yearB = parseInt(b.year) || 0;
-        return yearB - yearA;
-      });
+      const sortYear = ({ year }) => year === 'in press' ? Number.MAX_SAFE_INTEGER : parseInt(year) || 0;
+      publications.sort((a, b) => sortYear(b) - sortYear(a));
     }
 
     // Update counter
